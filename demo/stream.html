@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Reelshift · Live recommendations</title>
+    <link rel="icon" href="mark.svg" />
+    <link rel="stylesheet" href="stream.css" />
+    <script defer src="stream-demo.js"></script>
+    <script defer src="stream-art.js"></script>
+    <script defer src="stream-rollout-data.js"></script>
+    <script defer src="stream-rollout.js"></script>
+    <script defer src="stream.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="wrap nav">
+        <a class="brand" href="stream.html" title="Reload Reelshift"
+          ><svg viewBox="0 0 44 36" width="39" aria-hidden="true">
+            <path d="M2 31 15 5h9L11 31z" fill="#fe9164" />
+            <path d="M16 31 29 5h9L25 31z" fill="#ff656f" />
+            <path d="M31 31 37 19l6 12z" fill="#f4ce99" /></svg
+          >Reelshift</a
+        >
+        <nav>
+          <button id="watch" aria-pressed="true">For you</button
+          ><button id="tests" aria-pressed="false">A/B &amp; releases</button
+          ><button id="tour">Walkthrough</button>
+        </nav>
+        <div class="account">
+          <button id="status" title="Data source and setup">Connecting…</button>
+          <div class="viewer">
+            <b id="avatar"></b><span id="name"></span><span>⌄</span
+            ><select id="profile" aria-label="Viewer profile"></select>
+          </div>
+        </div>
+      </div>
+    </header>
+    <p class="wrap" style="margin:6px auto;font-size:13px;opacity:.75">Simulated data: the recorded replay and every A/B and traffic result here come from generated viewers, not real people.</p>
+    <div id="notice" role="alert" hidden></div>
+    <div id="teacher" hidden>
+      <div class="wrap line">
+        <div>
+          <strong id="chapter"></strong>
+          <p id="lesson"></p>
+        </div>
+        <button class="primary" id="next">Next →</button
+        ><button id="end" aria-label="End walkthrough">×</button>
+      </div>
+    </div>
+    <main id="main" hidden>
+      <section id="home">
+        <div id="invitation" hidden class="wrap line">
+          <div>
+            <strong id="inviteTitle"></strong>
+            <p id="inviteText"></p>
+          </div>
+          <button id="join" class="primary">Show my test picks</button>
+        </div>
+        <div class="hero" id="hero">
+          <div id="art" aria-hidden="true"></div>
+          <div class="wrap feature">
+            <div class="eyebrow" id="eyeline">RATE A MOVIE</div>
+            <h1 id="title"></h1>
+            <p id="meta"></p>
+            <div class="rating">
+              <div id="stars" role="group" aria-label="Give this film a star rating"></div>
+              <button id="browse">
+                <svg viewBox="0 0 20 20" width="17" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <circle cx="8" cy="8" r="6" />
+                  <path d="m13 13 5 5" /></svg
+                >Find a film
+              </button>
+            </div>
+            <div class="response">
+              <span id="message" role="status"></span><button id="undo" hidden>↶ Undo</button>
+            </div>
+          </div>
+        </div>
+        <section class="wrap picks">
+          <button id="releaseLine" class="text" hidden></button>
+          <div class="line">
+            <h2 id="shelfTitle"></h2>
+            <div class="actions">
+              <span id="served"></span><button class="text" id="probe">Why this pick?</button
+              ><button class="text" id="compare">Compare A &amp; B <span>↗</span></button
+              ><button class="primary" hidden id="pass">None of these</button>
+            </div>
+          </div>
+          <div id="shelf"></div>
+        </section>
+        <section id="insights" class="wrap insights">
+          <div>
+            <h3>Recent taste</h3>
+            <p>Recent likes by genre. Ticks mark the prior mix.</p>
+            <div id="taste"></div>
+          </div>
+          <div>
+            <h3 id="changeTitle">How the list moved</h3>
+            <p id="changeHint"></p>
+            <div id="changes"></div>
+          </div>
+          <div>
+            <h3>Rating history</h3>
+            <p>Newest first · select a title to edit.</p>
+            <div id="recent"></div>
+          </div>
+        </section>
+      </section>
+      <section id="lab" class="wrap" hidden>
+        <div class="line releaseHeader">
+          <div>
+            <div class="eyebrow" id="scope">REELSHIFT / LOCAL MODEL REGISTRY</div>
+            <h1>Release Desk</h1>
+          </div>
+          <a id="flowLink" target="_blank" rel="noopener" hidden>Open MLflow ↗</a>
+        </div>
+        <p>
+          Watch the A/B winner take traffic. Follow the orange and turquoise paths as the model changes.
+        </p>
+        <div id="setup" class="line">
+          <div>
+            <label for="scenario">Test audience</label
+            ><select id="scenario">
+              <option value="win">B wins, then slips</option>
+              <option value="steady">B wins and stays healthy</option>
+              <option value="tie">Simulation · equal odds</option>
+              <option value="loss">Simulation · weaker B</option>
+              <option value="live">Local viewers · real choices</option>
+            </select>
+          </div>
+          <p id="assumptions"></p>
+          <button id="start" class="primary">Run simulation →</button>
+        </div>
+        <section id="pipeline" aria-label="Release Desk routing">
+          <div class="line trackTitle"><span id="context"></span><span id="phaseName"></span></div>
+          <div id="stages"></div>
+          <div id="quickScore" hidden></div>
+          <div class="rail">
+            <div class="routeText">
+              <h2 id="headline" role="status"></h2>
+              <p id="detail"></p>
+              <div class="routeBtns">
+                <button class="text" id="toShelf">View six picks →</button
+                ><button hidden id="restoreNow">Roll back to A</button>
+              </div>
+            </div>
+            <div id="flowArt"></div>
+          </div>
+          <div id="shelfSummary"><span id="champion"></span><span id="topPick"></span></div>
+          <div id="quality" hidden>
+            <div class="line">
+              <h3>Did the next favorite make the list?</h3>
+              <span id="windowCount"></span>
+            </div>
+            <p id="qualityHelp"></p>
+            <div class="qualityGrid">
+              <div>
+                <div id="trend"></div>
+                <div id="scrub" role="group" aria-label="Inspect a traffic window"></div>
+              </div>
+              <div id="sample">
+                <div class="line">
+                  <strong id="sampleLabel"></strong
+                  ><button class="text" id="follow" hidden>Latest ↗</button>
+                </div>
+                <div id="counts"></div>
+                <p id="annotation"></p>
+              </div>
+            </div>
+          </div>
+        </section>
+        <div class="line" id="board">
+          <div>
+            <h3 id="source"></h3>
+            <p id="progress"></p>
+          </div>
+          <button class="primary" id="participate">Go to viewer →</button
+          ><button id="stop">End test · keep A</button>
+        </div>
+        <div id="meter"><i></i></div>
+        <div class="split">
+          <div>
+            <div class="line">
+              <h2>Pick rate</h2>
+              <span id="delta"></span>
+            </div>
+            <div class="metrics" id="metrics"></div>
+            <div id="chart"></div>
+            <p id="caption"></p>
+          </div>
+          <aside>
+            <div class="eyebrow" id="routing"></div>
+            <h2 id="decision" role="status"></h2>
+            <p id="why"></p>
+            <div id="range"></div>
+            <p id="guard"></p>
+            <button class="primary" id="release" hidden></button
+            ><button id="return" hidden>Roll back to A</button>
+            <button class="text" id="see">View recommendations →</button>
+          </aside>
+        </div>
+        <div class="rules">
+          <div>
+            <b>A &nbsp; Shortlist</b>
+            <p>
+              Popularity, shared likes and genre similarity. Your recent stars push related films up or
+              down.
+            </p>
+          </div>
+          <div>
+            <b>B &nbsp; Transformer blend</b>
+            <p>
+              Combines Shortlist with a model that reads the order of your ratings. Both hide titles you’ve
+              already rated.
+            </p>
+          </div>
+          <div>
+            <b>Release rule</b>
+            <p>
+              Wait for every response. B needs a lead of at least 3 percentage points, a 95% interval above
+              zero and valid lists. Release Desk then takes over.
+            </p>
+          </div>
+        </div>
+      </section>
+      <section class="wrap activity">
+        <div class="line">
+          <h3>Room activity</h3>
+          <span id="revision"></span>
+        </div>
+        <div id="log"></div>
+      </section>
+    </main>
+    <footer class="wrap">
+      <button id="about">Data &amp; setup</button>
+    </footer>
+    <dialog id="modal" aria-labelledby="dialogTitle">
+      <div class="line">
+        <h2 id="dialogTitle"></h2>
+        <button id="close" aria-label="Close window">×</button>
+      </div>
+      <div id="data" hidden>
+        <p id="dataInfo"></p>
+        <p>
+          Start the local server described in the repository README, then visit
+          <a href="http://127.0.0.1:8804/demo/stream.html">the local server ↗</a>. The server supports full
+          catalog search, custom profiles, persistent choices and updates across tabs.
+        </p>
+        <p>
+          Profiles share this device. Use fictional names. This demo ranks films and uses original abstract
+          illustrations. It does not stream movies.
+        </p>
+        <button id="retry">Reconnect</button>
+      </div>
+      <div id="searchBox" hidden>
+        <input
+          type="search"
+          id="query"
+          placeholder="Search by title or genre"
+          aria-label="Search by title or genre"
+        />
+        <div id="matches"></div>
+      </div>
+      <div id="reasons" hidden>
+        <select id="target" aria-label="Choose a recommendation"></select>
+        <p id="actual"></p>
+        <div id="sensitivity"></div>
+        <p id="probeNote"></p>
+      </div>
+      <div id="both" hidden>
+        <p id="compareHelp"></p>
+        <div id="paired"></div>
+        <button class="primary" id="goLab">Open A/B test →</button>
+      </div>
+      <form id="create" hidden>
+        <p>
+          Start with popular picks. Rate six different films to unlock the transformer. All profiles are
+          visible on this computer.
+        </p>
+        <input
+          id="alias"
+          required
+          maxlength="20"
+          placeholder="Fictional display name"
+          aria-label="Profile name"
+        /><button class="primary">Create profile</button>
+      </form>
+    </dialog>
+    <noscript>Enable JavaScript to explore the recommendation models.</noscript>
+  </body>
+</html>
