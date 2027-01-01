@@ -4,7 +4,7 @@
 
 Reelshift is a small movie recommender with a release controller. A challenger model (B) wins a simulated A/B test, gets 10%, then 50%, then 100% of traffic. When the simulated audience changes and B starts missing, the controller warns after the first bad window, rolls back to A after the second, and then checks that A really served the next batch.
 
-**[Open the demo](demo/stream.html)** (runs in the browser, no server, no account). Choose **A/B & releases → B wins, then slips → Replay release**.
+**[Open the live demo](https://mpsystemslab.github.io/reelshift/demo/stream.html)** (runs in the browser, no server, no account). Choose **A/B & releases → B wins, then slips → Run A/B test**. The same page is at [`demo/stream.html`](demo/stream.html) if you clone the repo.
 
 > **All data here is simulated.** Viewers, ratings, A/B results and traffic are generated from a fictional 32-title catalog. The numbers test the release rule. They are not evidence of a real product improvement.
 
